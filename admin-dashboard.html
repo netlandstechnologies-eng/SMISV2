@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="alerts.html">Alerts</a>
+  <a href="reports.html">Reports</a>
+  <a href="Index.html" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Admin Dashboard</h1>
+
+  <div class="card">Total Products: 120</div>
+  <div class="card">Low Stock: 8</div>
+  <div class="card">Expiring Soon: 5</div>
+
+  <canvas id="stockChart"></canvas>
+</div>
+
+<script src="js"></script>
+<script src="charts.js"></script>
+
+<script>
+checkAuth();
+
+const role = localStorage.getItem("role");
+
+// Block non-admins
+if (role !== "ADMIN") {
+  alert("Access denied");
+  window.location.href = "staff-dashboard.html";
+}
+</script>
+
+</body>
+</html>

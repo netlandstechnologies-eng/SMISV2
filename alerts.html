@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alerts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Inventory</h2>
+  <a href="dashboard.html">Dashboard🏠</a>
+  <a href="inventory.html">Inventory📊</a>
+  <a href="alerts.html">Alerts🔔</a>
+  <a href="restock.html">Restock🛒</a>
+  <a href="reports.html">Reports📝</a>
+  <a href="Index.html" onclick="logout()">Logout</a>
+
+</div>
+
+<div class="main">
+  <h1>Alerts</h1>
+
+  <table>
+    <tr>
+      <th>Product</th>
+      <th>Type</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td>Bread</td>
+      <td>Low Stock</td>
+      <td>Active</td>
+    </tr>
+  </table>
+
+  <script>
+  checkAuth();
+  const role = localStorage.getItem("role");
+
+  fetch("http://127.0.0.1:8000/api/alerts/", {
+      headers: {
+        "Authorization": "Bearer " + localStorage.getItem("token")
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      let rows = "";
+
+      data.forEach(a => {
+        rows += `
+          <tr>
+            <td>${a.product}</td>
+            <td>${a.alert_type}</td>
+            <td>${a.status}</td>
+          </tr>`;
+      });
+
+      document.querySelector("table").innerHTML += rows;
+    });
+  </script>
+
+</div>
+
+</body>
+</html>

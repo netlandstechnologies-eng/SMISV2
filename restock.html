@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Restock System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>Inventory</h2>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="restock.html">Restock</a>
+</div>
+
+<div class="main">
+
+  <h1>Restock System</h1>
+
+  <!-- MODE BUTTONS -->
+  <button onclick="showScanner()">Scan Mode</button>
+  <button onclick="showManual()">Manual Mode</button>
+
+  <!-- SCANNER -->
+  <div id="scannerSection">
+    <div id="scanner-container"></div>
+    <p>Barcode: <span id="barcode">None</span></p>
+
+    <div id="productInfo" style="display:none;">
+      <h3>Product Info</h3>
+      <p>Name: <span id="pName"></span></p>
+      <p>Stock: <span id="pStock"></span></p>
+      <p>Expiry: <span id="pExpiry"></span></p>
+
+      <input type="number" id="scanQty" value="1">
+      <button onclick="submitScan()">Confirm Restock</button>
+    </div>
+  </div>
+
+  <!-- MANUAL -->
+  <div id="manualSection" style="display:none;">
+    <input id="manualBarcode" placeholder="Barcode">
+    <input id="manualQty" type="number" placeholder="Qty">
+    <button onclick="submitManual()">Restock</button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+<script src="scanner.js"></script>
+
+</body>
+</html>

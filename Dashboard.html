@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Inventory</h2>
+  <a href="Dashboard.html">Dashboard</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="alerts.html">Alerts</a>
+  <a href="restock.html">Restock</a>
+  <a href="reports.html" id="reportsLink">Reports</a>
+  <a href="Index.html" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Dashboard</h1>
+
+  <div class="card">Total Products: 120</div>
+  <div class="card">Low Stock: 8</div>
+  <div class="card">Expiring Soon: 5</div>
+  <div class="card">MFGD:26/08</div>
+
+</div>
+
+<script>
+checkAuth();
+const role = localStorage.getItem("role");
+
+if (role !== "ADMIN") {
+  document.getElementById("reportsLink").style.display = "none";
+}
+</script>
+
+</body>
+</html>

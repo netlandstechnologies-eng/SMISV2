@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Staff Panel</h2>
+  <a href="staff-dashboard.html">Dashboard</a>
+  <a href="restock.html">Restock</a>
+  <a href="alerts.html">Alerts</a>
+  <a href="Index.html" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Staff Dashboard</h1>
+
+  <div class="card">My Tasks</div>
+  <div class="card">Low Stock Alerts</div>
+
+</div>
+
+<script src="js"></script>
+
+<script>
+checkAuth();
+
+const role = localStorage.getItem("role");
+
+// Block admins from staff page (optional)
+if (role !== "STAFF") {
+  window.location.href = "admin-dashboard.html";
+}
+</script>
+
+</body>
+</html>

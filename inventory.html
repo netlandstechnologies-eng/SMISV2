@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Inventory</h2>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="alerts.html">Alerts</a>
+  <a href="restock.html">Restock</a>
+  <a href="reports.html">Reports</a>
+</div>
+
+<div class="main">
+  <h1>Inventory</h1>
+
+  <table>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Expiry</th>
+    </tr>
+    <tr>
+      <td>Milk</td>
+      <td>5</td>
+      <td>2026-04-25</td>
+    </tr>
+   <tr>
+    <td>sugar</td>
+    <td>10</td>
+    <td>2026-06-30</td>
+   </tr> 
+
+  </table>
+
+  <div class="restock-section">
+    <h2>Restock Product</h2>
+    <p>Barcode: <span id="barcode">1234567890</span></p>
+    <label for="restock-qty">Quantity:</label>
+    <input id="restock-qty" type="number" min="1" value="1">
+    <button onclick="restock()">Submit</button>
+  </div>
+  <input type="text" id="barcodeInput" autofocus style="opacity:0; position:absolute;">
+
+  <script>
+    if (role !== "ADMIN") {
+  alert("Access denied");
+  window.location.href = "staff-dashboard.html";
+}
+  checkAuth();
+  const role = localStorage.getItem("role");
+
+  function restock() {
+    const barcode = document.getElementById("barcode").innerText;
+    const quantity = document.querySelector("input[type=number]").value;
+
+    fetch("http://127.0.0.1:8000/api/restock/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + localStorage.getItem("token")
+      },
+      body: JSON.stringify({
+        barcode: barcode,
+        quantity: quantity
+      })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message));
+  }
+
+  fetch("http://127.0.0.1:8000/api/products/", {
+      headers: {
+        "Authorization": "Bearer " + localStorage.getItem("token")
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      let table = "";
+
+      data.forEach(p => {
+        table += `
+          <tr>
+            <td>${p.name}</td>
+            <td>--</td>
+            <td>${p.expiry_date}</td>
+          </tr>`;
+      });
+
+      document.querySelector("table").innerHTML += table;
+    });
+  </script>
+
+</div>
+
+</body>
+</html>

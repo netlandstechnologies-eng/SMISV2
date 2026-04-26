@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Inventory</h2>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="alerts.html">Alerts</a>
+  <a href="restock.html">Restock</a>
+  <a href="reports.html">Reports</a>
+  <a href="index.html" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Reports</h1>
+
+  <p>Sales and inventory analytics will appear here.....</p>
+
+</div>
+
+<script>
+
+checkAuth();
+const role = localStorage.getItem("role");
+</script>
+<script src="js"></script>
+
+</body>
+</html>

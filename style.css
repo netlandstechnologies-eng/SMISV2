@@ -1,0 +1,252 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #6a0dad;
+  color: white;
+  position: fixed;
+}
+
+.sidebar h2 {
+  text-align: center;
+  padding: 20px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 15px;
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #8e44ad;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+  margin-left: 220px;
+  padding: 20px;
+}
+
+.main h1 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CARDS (DASHBOARD)
+========================= */
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 10px;
+  display: inline-block;
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   TABLES
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input {
+  padding: 10px;
+  margin: 10px 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 200px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #6a0dad;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #8e44ad;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #6a0dad, #8e44ad);
+}
+
+.login-container {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 20px;
+  color: #6a0dad;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.login-container input:focus {
+  border-color: #6a0dad;
+  box-shadow: 0 0 5px rgba(106,13,173,0.3);
+}
+
+.login-container button {
+  width: 100%;
+}
+
+.login-error {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.login-container a {
+  color: #6a0dad;
+  text-decoration: none;
+}
+
+/* =========================
+   RESTOCK SECTIONS
+========================= */
+
+#manualSection,
+#scannerSection {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   SCANNER
+========================= */
+
+#scanner-container {
+  width: 400px;
+  height: 250px;
+  margin: 20px auto;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ccc;
+  background: black;
+}
+
+.scan-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  height: 40%;
+  transform: translate(-50%, -50%);
+  border: 3px solid red;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+#barcode {
+  font-weight: bold;
+  color: #6a0dad;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  #scanner-container {
+    width: 100%;
+    height: 220px;
+  }
+}
+
+@media (max-width: 500px) {
+  .login-container {
+    width: 90%;
+    padding: 25px;
+  }
+}
